@@ -1,0 +1,85 @@
+#mission {
+  background: linear-gradient(160deg, #0f2219 0%, #1f3d35 60%, #162e27 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(123, 155, 132, 0.12) 0%, transparent 70%);
+  }
+}
+
+.mission-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+
+  .section-label { color: var(--gold); }
+
+  .section-title {
+    color: var(--white);
+    em { color: var(--gold-light); }
+  }
+}
+
+.mission-statement {
+  max-width: 700px;
+  margin: 0 auto 4rem;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+.mission-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+
+  @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+.mission-card {
+  padding: 2.5rem 1.5rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  border-radius: 4px;
+  transition: transform 0.3s, border-color 0.3s;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba(176, 141, 87, 0.4);
+  }
+
+  h4 {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.7;
+  }
+}
+
+.mission-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: rgba(176, 141, 87, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}

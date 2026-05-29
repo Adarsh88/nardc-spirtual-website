@@ -1,0 +1,487 @@
+@if (toastMsg()) {
+  <div class="toast" [class]="'toast--' + toastType()">
+    <span>{{ toastType() === "success" ? "✓" : "✕" }}</span>
+    {{ toastMsg() }}
+  </div>
+}
+
+@if (deleteConfirm() !== null) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal__icon">🗑️</div>
+      <h3>Delete Product?</h3>
+      <p>
+        This action cannot be undone. The product will be permanently removed
+        from the store.
+      </p>
+      <div class="modal__actions">
+        <button class="btn-cancel" (click)="cancelDelete()">Cancel</button>
+        <button class="btn-delete" (click)="executeDelete()">
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<div class="admin-layout" [class.sidebar-collapsed]="!sidebarOpen()">
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-logo">NARDC</span>
+      <span class="brand-sub">Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button
+        class="nav-item"
+        [class.active]="view() === 'dashboard'"
+        (click)="navigateTo('dashboard')"
+      >
+        <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+      </button>
+      <button
+        class="nav-item"
+        [class.active]="view() === 'products' || view() === 'edit'"
+        (click)="navigateTo('products')"
+      >
+        <span class="nav-icon">📦</span><span class="nav-label">Products</span>
+        <span class="nav-badge">{{ stats.total }}</span>
+      </button>
+      <button
+        class="nav-item"
+        [class.active]="view() === 'add'"
+        (click)="startAdd()"
+      >
+        <span class="nav-icon">➕</span
+        ><span class="nav-label">Add Product</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-profile">
+        <div class="profile-avatar">🌿</div>
+        <div class="profile-info">
+          <span class="profile-name">Swamy VKN</span>
+          <span class="profile-role">Super Admin</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="toggle-btn" (click)="toggleSidebar()">☰</button>
+        <h1 class="topbar-title">{{ viewTitle }}</h1>
+      </div>
+      <div class="topbar-right">
+        @if (view() === "products") {
+          <button class="btn-add-top" (click)="startAdd()">
+            + Add Product
+          </button>
+        }
+        <a href="/" class="btn-view-store" target="_blank">View Store ↗</a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      @if (view() === "dashboard") {
+        <div class="dashboard">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card__icon">📦</div>
+              <div class="stat-card__body">
+                <span class="stat-card__num">{{ stats.total }}</span>
+                <span class="stat-card__label">Total Products</span>
+              </div>
+            </div>
+            <div class="stat-card stat-card--gold">
+              <div class="stat-card__icon">⭐</div>
+              <div class="stat-card__body">
+                <span class="stat-card__num">{{ stats.featured }}</span>
+                <span class="stat-card__label">Featured</span>
+              </div>
+            </div>
+            <div class="stat-card stat-card--sage">
+              <div class="stat-card__icon">🔥</div>
+              <div class="stat-card__body">
+                <span class="stat-card__num">{{ stats.popular }}</span>
+                <span class="stat-card__label">Popular</span>
+              </div>
+            </div>
+            <div class="stat-card stat-card--dark">
+              <div class="stat-card__icon">💰</div>
+              <div class="stat-card__body">
+                <span class="stat-card__num"
+                  >₹{{ stats.revenue.toLocaleString() }}</span
+                >
+                <span class="stat-card__label">Total Catalogue Value</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-section">
+            <div class="dash-section-header">
+              <h2>Recent Products</h2>
+              <button class="link-btn" (click)="navigateTo('products')">
+                View All →
+              </button>
+            </div>
+            <div class="mini-table">
+              @for (p of products.slice(0, 5); track p.id) {
+                <div class="mini-row">
+                  <span class="mini-icon">{{ p.icon }}</span>
+                  <div class="mini-info">
+                    <span class="mini-title">{{ p.title }}</span>
+                    <span class="mini-cat">{{ p.category }}</span>
+                  </div>
+                  <span class="mini-price">{{ p.price }}</span>
+                  <div class="mini-actions">
+                    <button
+                      class="icon-btn edit"
+                      (click)="startEdit(p)"
+                      title="Edit"
+                    >
+                      ✏️
+                    </button>
+                    <button
+                      class="icon-btn del"
+                      (click)="confirmDelete(p.id)"
+                      title="Delete"
+                    >
+                      🗑️
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="dash-section">
+            <h2>Quick Actions</h2>
+            <div class="quick-actions">
+              <button class="qa-btn" (click)="startAdd()">
+                <span>➕</span> Add New Product
+              </button>
+              <button class="qa-btn" (click)="navigateTo('products')">
+                <span>📦</span> Manage Products
+              </button>
+              <a href="/" class="qa-btn" target="_blank">
+                <span>🛒</span> View Store
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (view() === "products") {
+        <div class="products-view">
+          <div class="table-controls">
+            <div class="search-box">
+              <span>🔍</span>
+              <input
+                type="text"
+                placeholder="Search products…"
+                [value]="searchQuery()"
+                (input)="searchQuery.set($any($event.target).value)"
+              />
+              @if (searchQuery()) {
+                <button (click)="searchQuery.set('')">✕</button>
+              }
+            </div>
+            <div class="cat-filter">
+              <select
+                [value]="filterCategory()"
+                (change)="filterCategory.set($any($event.target).value)"
+              >
+                <option value="All">All Categories</option>
+                @for (cat of categories; track cat) {
+                  <option [value]="cat">{{ cat }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <p class="results-count">
+            {{ filteredProducts.length }} product{{
+              filteredProducts.length !== 1 ? "s" : ""
+            }}
+          </p>
+
+          <div class="products-table-wrap">
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Featured</th>
+                  <th>Popular</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (filteredProducts.length === 0) {
+                  <tr>
+                    <td colspan="6" class="empty-row">No products found.</td>
+                  </tr>
+                }
+                @for (p of filteredProducts; track trackById($index, p)) {
+                  <tr class="product-row">
+                    <td>
+                      <div class="prod-cell">
+                        <span class="prod-cell__icon">{{ p.icon }}</span>
+                        <div class="prod-cell__info">
+                          <span class="prod-cell__title">{{ p.title }}</span>
+                          @if (p.badge) {
+                            <span class="prod-cell__badge">{{ p.badge }}</span>
+                          }
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="cat-tag">{{ p.category }}</span>
+                    </td>
+                    <td>
+                      <span class="price-val">{{ p.price }}</span>
+                    </td>
+                    <td>
+                      <button
+                        class="toggle-chip"
+                        [class.on]="p.featured"
+                        (click)="toggleFeatured(p.id)"
+                      >
+                        {{ p.featured ? "★ Yes" : "☆ No" }}
+                      </button>
+                    </td>
+                    <td>
+                      <button
+                        class="toggle-chip toggle-chip--pop"
+                        [class.on]="p.popular"
+                        (click)="togglePopular(p.id)"
+                      >
+                        {{ p.popular ? "🔥 Yes" : "— No" }}
+                      </button>
+                    </td>
+                    <td>
+                      <div class="row-actions">
+                        <button
+                          class="action-btn action-btn--edit"
+                          (click)="startEdit(p)"
+                        >
+                          ✏️ Edit
+                        </button>
+                        <button
+                          class="action-btn action-btn--del"
+                          (click)="confirmDelete(p.id)"
+                        >
+                          🗑️ Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+
+      @if (view() === "add" || view() === "edit") {
+        <div class="form-view">
+          <form [formGroup]="productForm" (ngSubmit)="submitForm()" novalidate>
+            <div class="form-grid">
+              <div class="form-col">
+                <div class="form-group" [class.error]="hasError('title')">
+                  <label>Product Title *</label>
+                  <input
+                    type="text"
+                    formControlName="title"
+                    placeholder="e.g. 10-Day STM Foundation Course"
+                  />
+                  @if (hasError("title")) {
+                    <span class="form-error"
+                      >Title is required (min 3 characters)</span
+                    >
+                  }
+                </div>
+
+                <div class="form-group" [class.error]="hasError('desc')">
+                  <label>Description *</label>
+                  <textarea
+                    formControlName="desc"
+                    rows="4"
+                    placeholder="Describe the programme, what's included, and what the student will gain…"
+                  ></textarea>
+                  @if (hasError("desc")) {
+                    <span class="form-error"
+                      >Description is required (min 10 characters)</span
+                    >
+                  }
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group" [class.error]="hasError('price')">
+                    <label>Price Display *</label>
+                    <input
+                      type="text"
+                      formControlName="price"
+                      placeholder="e.g. ₹2,500 or Dana"
+                    />
+                    @if (hasError("price")) {
+                      <span class="form-error">Price display is required</span>
+                    }
+                  </div>
+                  <div class="form-group" [class.error]="hasError('priceNum')">
+                    <label>Price (numeric) *</label>
+                    <input
+                      type="number"
+                      formControlName="priceNum"
+                      placeholder="2500"
+                      min="0"
+                    />
+                    @if (hasError("priceNum")) {
+                      <span class="form-error"
+                        >Enter a valid price (0 for free/dana)</span
+                      >
+                    }
+                  </div>
+                </div>
+
+                <div class="form-group" [class.error]="hasError('category')">
+                  <label>Category *</label>
+                  <select formControlName="category">
+                    @for (cat of categories; track cat) {
+                      <option [value]="cat">{{ cat }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Badge Label <span class="opt">(optional)</span></label>
+                  <input
+                    type="text"
+                    formControlName="badge"
+                    placeholder="e.g. New, Best Seller, Limited Seats"
+                  />
+                </div>
+              </div>
+
+              <div class="form-col">
+                <div class="form-group">
+                  <label>Product Icon</label>
+                  <div class="icon-grid">
+                    @for (ico of icons; track ico) {
+                      <button
+                        type="button"
+                        class="icon-opt"
+                        [class.selected]="
+                          productForm.get('icon')?.value === ico
+                        "
+                        (click)="productForm.get('icon')?.setValue(ico)"
+                      >
+                        {{ ico }}
+                      </button>
+                    }
+                  </div>
+                  <div class="icon-preview">
+                    Selected: <span>{{ productForm.get("icon")?.value }}</span>
+                  </div>
+                </div>
+
+                <div class="form-toggles">
+                  <label class="toggle-label">
+                    <span class="toggle-text">
+                      <strong>Featured Product</strong>
+                      <small
+                        >Shows in the Featured section on the store
+                        homepage</small
+                      >
+                    </span>
+                    <div
+                      class="toggle-switch"
+                      [class.on]="productForm.get('featured')?.value"
+                      (click)="
+                        productForm
+                          .get('featured')
+                          ?.setValue(!productForm.get('featured')?.value)
+                      "
+                    >
+                      <div class="toggle-thumb"></div>
+                    </div>
+                  </label>
+                  <label class="toggle-label">
+                    <span class="toggle-text">
+                      <strong>Mark as Popular</strong>
+                      <small
+                        >Shows a 🔥 Popular badge on the product card</small
+                      >
+                    </span>
+                    <div
+                      class="toggle-switch"
+                      [class.on]="productForm.get('popular')?.value"
+                      (click)="
+                        productForm
+                          .get('popular')
+                          ?.setValue(!productForm.get('popular')?.value)
+                      "
+                    >
+                      <div class="toggle-thumb"></div>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="product-preview">
+                  <span class="preview-label">Live Preview</span>
+                  <div class="preview-card">
+                    <div class="preview-img">
+                      <span>{{ productForm.get("icon")?.value }}</span>
+                      @if (productForm.get("badge")?.value) {
+                        <span class="preview-badge">{{
+                          productForm.get("badge")?.value
+                        }}</span>
+                      }
+                    </div>
+                    <div class="preview-body">
+                      <span class="preview-cat">{{
+                        productForm.get("category")?.value
+                      }}</span>
+                      <h4>
+                        {{ productForm.get("title")?.value || "Product Title" }}
+                      </h4>
+                      <p>
+                        {{
+                          productForm.get("desc")?.value ||
+                            "Product description will appear here…"
+                        }}
+                      </p>
+                      <div class="preview-foot">
+                        <span class="preview-price">{{
+                          productForm.get("price")?.value || "₹0"
+                        }}</span>
+                        <button type="button" class="preview-btn">
+                          Add to Basket
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-cancel" (click)="cancelForm()">
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="btn-submit"
+                [disabled]="productForm.invalid"
+              >
+                {{ view() === "add" ? "+ Add Product" : "✓ Save Changes" }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+    </div>
+  </main>
+</div>

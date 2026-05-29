@@ -1,0 +1,23 @@
+<section id="retreat">
+  <div class="retreat-bg"></div>
+  <div class="container">
+    <div class="retreat-inner">
+      <div class="retreat-grid">
+        <div class="reveal">
+          <span class="section-label">Immersive Experience</span>
+          <h2 class="retreat-title">2-Day STM<br><em>Weekend</em><br>Retreat</h2>
+          <p class="retreat-desc">An immersive two-day journey into conscious living — where nature, silence, aquaponics, and self-inquiry meet in one transformative experience at Nanniode.</p>
+          <ul class="retreat-features">
+            <li *ngFor="let f of features">{{ f }}</li>
+          </ul>
+          <a href="#" class="btn-primary">Enquire About Retreat</a>
+        </div>
+        <div class="retreat-visual reveal delay-2">
+          <div class="retreat-img" *ngFor="let v of visuals; let first = first" [class.first]="first">
+            <div class="r-img-block" [class.tall]="v.tall">{{ v.icon }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

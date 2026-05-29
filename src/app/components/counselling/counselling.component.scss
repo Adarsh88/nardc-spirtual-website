@@ -1,0 +1,147 @@
+#counselling {
+  background: linear-gradient(160deg, var(--beige) 0%, #ede9e0 100%);
+}
+
+.counselling-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.counselling-list {
+  list-style: none;
+  margin-top: 2rem;
+
+  li {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(31, 61, 53, 0.08);
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+}
+
+.c-num {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 200;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 2rem;
+  text-align: center;
+}
+
+.c-text {
+  font-size: 0.88rem;
+  color: var(--charcoal-soft);
+  line-height: 1.8;
+  padding-top: 0.2rem;
+}
+
+.booking-card {
+  background: var(--forest);
+  padding: 3rem;
+  border-radius: 8px;
+  position: sticky;
+  top: 8rem;
+  box-shadow: 0 30px 80px rgba(31, 61, 53, 0.25);
+
+  @media (max-width: 900px) { position: static; }
+
+  h3 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  > p {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 2rem;
+  }
+}
+
+.availability-chip {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  background: rgba(176, 141, 87, 0.2);
+  border: 1px solid rgba(176, 141, 87, 0.4);
+  border-radius: 20px;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.prereq-section { margin-bottom: 1.5rem; }
+
+.prereq-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 0.8rem;
+}
+
+.prereq-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.prereq-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.diamond { color: var(--gold); font-size: 0.5rem; }
+
+.btn-book {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+
+  &:hover { background: var(--gold-light); }
+}
+
+.location-block {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.location-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.25);
+  margin-bottom: 0.5rem;
+}
+
+.location-text {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.7;
+}

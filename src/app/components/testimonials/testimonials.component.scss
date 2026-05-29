@@ -1,0 +1,53 @@
+#testimonials { background: var(--beige); }
+
+.testi-header {
+  text-align: center;
+  margin-bottom: 4rem;
+
+  .section-title em { color: var(--sage); }
+}
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.testi-card {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: 4px;
+  border-bottom: 3px solid var(--sage);
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.testi-stars {
+  color: var(--gold);
+  font-size: 0.8rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.15em;
+}
+
+.testi-text {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--charcoal);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.testi-author {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+}

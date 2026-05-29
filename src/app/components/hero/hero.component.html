@@ -1,0 +1,33 @@
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-particles">
+    <div
+      *ngFor="let p of particles"
+      class="particle"
+      [style.width.px]="p.size"
+      [style.height.px]="p.size"
+      [style.left.%]="p.left"
+      [style.animation-duration.s]="p.duration"
+      [style.animation-delay.s]="p.delay">
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">NARDC · Self Transformation Movement · Swamy VKN</span>
+    <h1 class="hero-title">Master Your <em>Self</em>.<br>Shape the Future.</h1>
+    <p class="hero-sub">Integrated Aquaponics, Natural Living, Spiritual Transformation &amp; Conscious Future Design.</p>
+    <p class="hero-desc">NARDC demonstrates a future where food, health, spirituality, sustainability, and inner mastery become one integrated way of life.</p>
+    <div class="hero-actions">
+      <a href="#counselling" class="btn-primary" (click)="$event.preventDefault(); scrollToNext()">Book Spiritual Counselling</a>
+      <a href="#stm" class="btn-outline">Explore STM</a>
+      <a href="#who" class="btn-outline">Visit NARDC</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" (click)="scrollToNext()" role="button" tabindex="0">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>

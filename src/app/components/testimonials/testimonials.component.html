@@ -1,0 +1,19 @@
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-header reveal">
+      <span class="section-label">Transformation Stories</span>
+      <h2 class="section-title">Lives <em>Changed</em></h2>
+      <div class="gold-rule center"></div>
+    </div>
+    <div class="testi-grid">
+      <div
+        class="testi-card reveal"
+        [class]="'delay-' + (i + 1)"
+        *ngFor="let t of testimonials; let i = index">
+        <div class="testi-stars">{{ t.stars }}</div>
+        <p class="testi-text">"{{ t.text }}"</p>
+        <div class="testi-author">{{ t.author }}</div>
+      </div>
+    </div>
+  </div>
+</section>

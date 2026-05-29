@@ -1,0 +1,19 @@
+<section id="mission">
+  <div class="container">
+    <div class="mission-inner">
+      <span class="section-label reveal">Our Mission</span>
+      <h2 class="section-title reveal delay-1">Building a World of<br><em>Food Abundance</em></h2>
+      <div class="gold-rule center reveal delay-2"></div>
+      <p class="mission-statement reveal delay-2">
+        NARDC works with governments, NGOs, private organizations, and farmers to build scalable integrated aquaponics solutions that impact food security, ecosystem health, and poverty reduction.
+      </p>
+      <div class="mission-cards">
+        <div class="mission-card reveal" [class]="'delay-' + (i + 1)" *ngFor="let card of cards; let i = index">
+          <div class="mission-icon">{{ card.icon }}</div>
+          <h4>{{ card.title }}</h4>
+          <p>{{ card.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

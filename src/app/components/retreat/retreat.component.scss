@@ -1,0 +1,91 @@
+#retreat {
+  background: var(--forest);
+  position: relative;
+  overflow: hidden;
+}
+
+.retreat-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 30% 50%, rgba(123, 155, 132, 0.18) 0%, transparent 60%);
+}
+
+.retreat-inner { position: relative; z-index: 1; }
+
+.retreat-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: center;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.section-label { color: var(--gold); }
+
+.retreat-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+
+  em { font-style: italic; color: var(--gold-light); }
+}
+
+.retreat-desc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.9;
+  margin-bottom: 2.5rem;
+}
+
+.retreat-features {
+  list-style: none;
+  margin-bottom: 2.5rem;
+
+  li {
+    padding: 0.6rem 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    &::before {
+      content: '◆';
+      font-size: 0.4rem;
+      color: var(--gold);
+    }
+  }
+}
+
+.retreat-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.retreat-img {
+  border-radius: 4px;
+  overflow: hidden;
+
+  &.first { grid-column: 1 / -1; }
+}
+
+.r-img-block {
+  background: linear-gradient(135deg, rgba(123, 155, 132, 0.3) 0%, rgba(31, 61, 53, 0.8) 100%);
+  aspect-ratio: 16/9;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  &.tall { aspect-ratio: 1; }
+}

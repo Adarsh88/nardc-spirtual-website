@@ -1,0 +1,17 @@
+<section id="stm">
+  <div class="container">
+    <div class="stm-header reveal">
+      <span class="section-label">The Movement</span>
+      <h2 class="section-title">The Self Transformation<br><em>Movement</em></h2>
+      <div class="gold-rule center"></div>
+      <p class="stm-intro">A movement for conscious evolution — four pillars that integrate food, health, nature, and inner mastery into one complete way of life.</p>
+    </div>
+    <div class="stm-grid">
+      <div class="stm-card reveal" [class]="'delay-' + (i + 1)" *ngFor="let pillar of pillars; let i = index">
+        <div class="stm-num">{{ pillar.num }}</div>
+        <h3>{{ pillar.title }}</h3>
+        <p>{{ pillar.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,251 @@
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.5s ease;
+
+  &.scrolled {
+    background: rgba(245, 241, 234, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.15);
+    padding: 0.8rem 3rem;
+
+    .nav-logo-main {
+      color: var(--forest);
+    }
+    .nav-logo-sub {
+      color: var(--sage);
+    }
+    .nav-links a {
+      color: var(--charcoal-soft);
+    }
+    .nav-cta {
+      border-color: var(--gold);
+      color: var(--forest);
+    }
+    .hamburger span {
+      background: var(--forest);
+    }
+  }
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+
+  &-main {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.12em;
+    transition: color 0.5s;
+  }
+
+  &-sub {
+    font-size: 0.6rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    transition: color 0.5s;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+
+  a {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.3s;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--gold);
+    }
+  }
+}
+
+.nav-cta {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.65rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: var(--white);
+  transition: all 0.3s;
+  border-radius: 2px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--white);
+  }
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+
+  span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+
+  &.open span:nth-child(1) {
+    transform: rotate(45deg) translate(4.5px, 4.5px);
+  }
+  &.open span:nth-child(2) {
+    opacity: 0;
+  }
+  &.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(4.5px, -4.5px);
+  }
+}
+
+@media (max-width: 900px) {
+  nav {
+    padding: 1rem 1.5rem;
+    &.scrolled {
+      padding: 0.7rem 1.5rem;
+    }
+  }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: rgba(245, 241, 234, 0.97);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.15);
+
+    &.open {
+      display: flex;
+    }
+
+    a {
+      color: var(--charcoal-soft) !important;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(31, 61, 53, 0.06);
+    }
+  }
+
+  .hamburger {
+    display: flex;
+  }
+  .nav-cta {
+    display: none;
+  }
+}
+
+.nav-links a.active {
+  color: var(--gold) !important;
+}
+.admin-link {
+  opacity: 0.55;
+  font-size: 0.65rem !important;
+}
+
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+}
+
+.admin-modal {
+  width: min(90vw, 420px);
+
+  background: #fff;
+  border-radius: 24px;
+
+  padding: 24px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.admin-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+.admin-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-modal input {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+  border: 1px solid #dcdcdc;
+
+  outline: none;
+}
+
+.submit-btn {
+  height: 48px;
+
+  border: none;
+  border-radius: 12px;
+
+  cursor: pointer;
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.error-text {
+  color: red;
+  font-size: 14px;
+}
+
+.button-style {
+  background: transparent;
+}

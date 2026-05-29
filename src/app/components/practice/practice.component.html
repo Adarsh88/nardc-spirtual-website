@@ -1,0 +1,22 @@
+<section id="practice">
+  <div class="container">
+    <div class="practice-layout">
+      <div class="practice-sticky reveal">
+        <span class="section-label">Daily Discipline</span>
+        <h2 class="section-title">The Daily<br><em>Practice</em></h2>
+        <div class="gold-rule"></div>
+        <p class="practice-desc">Small, consistent acts of attention create the conditions for deep transformation. Every practice here is accessible, practical, and profoundly effective.</p>
+        <blockquote class="practice-quote">"Consistency is more important than intensity."</blockquote>
+      </div>
+      <div class="timeline reveal delay-2">
+        <div class="timeline-item" *ngFor="let item of items">
+          <div class="timeline-dot">{{ item.icon }}</div>
+          <div class="timeline-content">
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

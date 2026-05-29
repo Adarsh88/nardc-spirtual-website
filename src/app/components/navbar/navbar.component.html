@@ -1,0 +1,90 @@
+<nav [class.scrolled]="isScrolled()">
+  <a class="nav-logo" routerLink="/" (click)="closeMenu()">
+    <span class="nav-logo-main">NARDC</span>
+    <span class="nav-logo-sub">Nanniode · Palakkad · Kerala</span>
+  </a>
+
+  <ul class="nav-links" [class.open]="menuOpen()">
+    <li>
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+        >Home</a
+      >
+    </li>
+    <li>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()"
+        >About</a
+      >
+    </li>
+    <li>
+      <a routerLink="/store" routerLinkActive="active" (click)="closeMenu()"
+        >Store</a
+      >
+    </li>
+    <li>
+      <a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()"
+        >Journal</a
+      >
+    </li>
+    @if (isAdmin()) {
+      <li>
+        <a
+          routerLink="/admin"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+          class="admin-link"
+        >
+          Admin
+        </a>
+      </li>
+    }
+    @if (!isAdmin) {
+      <li>
+        <a (click)="openAdminModal()">Admin Login</a>
+      </li>
+    }
+  </ul>
+
+  <a class="nav-cta" routerLink="/store" (click)="closeMenu()">Explore Store</a>
+
+  <button
+    class="hamburger"
+    (click)="toggleMenu()"
+    [class.open]="menuOpen()"
+    aria-label="Toggle menu"
+  >
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+@if (showAdminModal()) {
+  <div class="admin-modal-backdrop" (click)="closeAdminModal()">
+    <div class="admin-modal" (click)="$event.stopPropagation()">
+      <div class="admin-modal__header">
+        <h3>Admin Access</h3>
+
+        <button class="close-btn" (click)="closeAdminModal()">✕</button>
+      </div>
+
+      <div class="admin-modal__body">
+        <input
+          type="password"
+          placeholder="Enter admin password"
+          [value]="adminPassword()"
+          (input)="updatePassword($any($event.target).value)"
+        />
+
+        @if (passwordError()) {
+          <p class="error-text">
+            {{ passwordError() }}
+          </p>
+        }
+
+        <button class="submit-btn" (click)="submitAdminLogin()">Login</button>
+      </div>
+    </div>
+  </div>
+}

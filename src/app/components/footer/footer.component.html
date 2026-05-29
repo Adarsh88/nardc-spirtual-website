@@ -1,0 +1,55 @@
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <span class="brand-name">NARDC</span>
+        <span class="brand-sub">Nanniode Aquaponics Research &amp; Development Centre</span>
+        <p>Palakkad, Kerala, India.<br>A living laboratory for conscious, self-sufficient future living.</p>
+        <div class="social-row">
+          <a href="#" class="social-link" title="YouTube" aria-label="YouTube">▶</a>
+          <a href="#" class="social-link" title="Instagram" aria-label="Instagram">◈</a>
+          <a href="#" class="social-link" title="Facebook" aria-label="Facebook">ƒ</a>
+          <a href="#" class="social-link" title="Telegram" aria-label="Telegram">✈</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Movement</h5>
+        <ul>
+          <li *ngFor="let link of navLinks">
+            <a (click)="scrollTo(link.anchor)" role="button" tabindex="0">{{ link.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li *ngFor="let link of serviceLinks">
+            <a (click)="scrollTo(link.anchor)" role="button" tabindex="0">{{ link.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li *ngFor="let link of connectLinks">
+            <a [href]="link.href">{{ link.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ currentYear }} NARDC · Self Transformation Movement · Swamy VKN · Palakkad, Kerala, India</p>
+      <div class="hashtags">
+        <span>#swamyvkn</span>
+        <span>#selftransformationmovement</span>
+        <span>#nardc</span>
+      </div>
+    </div>
+  </div>
+</footer>

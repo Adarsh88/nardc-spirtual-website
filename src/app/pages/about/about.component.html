@@ -1,0 +1,252 @@
+<app-navbar></app-navbar>
+
+<section class="about-hero">
+  <div class="about-hero__bg"></div>
+  <div class="about-hero__grid"></div>
+  <div class="about-hero__particles">
+    <div
+      class="particle"
+      *ngFor="let p of particles"
+      [style.width.px]="p.size"
+      [style.height.px]="p.size"
+      [style.left.%]="p.left"
+      [style.animation-duration.s]="p.duration"
+      [style.animation-delay.s]="p.delay"
+    ></div>
+  </div>
+  <div class="about-hero__content">
+    <span class="eyebrow">Swamy VKN · Originator · Aquaponics Futurist</span>
+    <h1 class="about-hero__title">
+      Mastering Self.<br /><em>Transforming Humanity.</em>
+    </h1>
+    <p class="about-hero__sub">
+      36+ years of dedicated research into human suffering, spiritual mastery,
+      and the creation of a conscious future.
+    </p>
+    <div class="about-hero__actions">
+      <app-btn variant="primary" href="#counselling"
+        >Book Spiritual Counselling</app-btn
+      >
+      <app-btn variant="outline-light" href="#timeline"
+        >Explore His Journey</app-btn
+      >
+    </div>
+  </div>
+  <div class="about-hero__scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section class="about-portrait">
+  <div class="container">
+    <div class="portrait-grid">
+      <div class="portrait-visual reveal">
+        <div class="portrait-frame">
+          <div class="portrait-inner">
+            <span class="portrait-emoji">🌿</span>
+          </div>
+          <div class="portrait-badge">
+            <span class="badge-num">36+</span>
+            <span class="badge-label">Years of Service</span>
+          </div>
+        </div>
+      </div>
+      <div class="portrait-text reveal delay-2">
+        <span class="section-label">The Originator</span>
+        <h2 class="section-title">Swamy <em>VKN</em></h2>
+        <div class="gold-rule"></div>
+        <p>
+          Swamy VKN is a spiritual being, researcher, and the originator of the
+          <strong>Self Transformation Movement</strong>,
+          <strong>Integrated Aquaponics Systems (IAS)</strong>, and
+          <strong>Yogaerobics</strong>.
+        </p>
+        <p>
+          He is also co-developer of
+          <strong>Apoorva Vaidyam Free Therapy</strong> — an integrated
+          medicinal practice combining Prakruti Jeevanam (Natural Living) and
+          Nattu Vaidyam (Traditional Medicine) as a process-based spiritual
+          therapy.
+        </p>
+        <p>
+          For over 36 years, he has studied how to ease human suffering and
+          empower people toward a values-based life. He is widely regarded as
+          the <strong>Father of Indian Aquaponics</strong>.
+        </p>
+        <div class="portrait-tags">
+          <span class="tag">Spiritual Teacher</span>
+          <span class="tag">Aquaponics Pioneer</span>
+          <span class="tag">Army Veteran</span>
+          <span class="tag">Author & Researcher</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-roles">
+  <div class="container">
+    <div class="roles-header reveal">
+      <span class="section-label">Current Positions</span>
+      <h2 class="section-title">Serving <em>Multiple Dimensions</em></h2>
+      <div class="gold-rule center"></div>
+    </div>
+    <div class="roles-grid">
+      <div
+        class="role-card reveal"
+        [class]="'delay-' + (i + 1)"
+        *ngFor="let r of roles; let i = index"
+      >
+        <span class="role-icon">{{ r.icon }}</span>
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.org }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-quote-dark">
+  <div class="container">
+    <div class="quote-center reveal">
+      <div class="quote-mark">"</div>
+      <blockquote>Change yourself first.</blockquote>
+      <cite>— The Master Rationale of the Self Transformation Movement</cite>
+    </div>
+  </div>
+</section>
+
+<section class="about-timeline" id="timeline">
+  <div class="container">
+    <div class="timeline-header reveal">
+      <span class="section-label">Biography</span>
+      <h2 class="section-title">A Life of <em>Purpose</em></h2>
+      <div class="gold-rule center"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline__spine"></div>
+      <div
+        class="timeline-item reveal"
+        *ngFor="let ev of timeline; let i = index"
+        [class.timeline-item--right]="ev.side === 'right'"
+        [class]="'timeline-item reveal delay-' + ((i % 3) + 1)"
+      >
+        <div class="timeline-item__content">
+          <div class="timeline-item__year">{{ ev.year }}</div>
+          <h3>{{ ev.title }}</h3>
+          <p>{{ ev.desc }}</p>
+        </div>
+        <div class="timeline-item__dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-innovations">
+  <div class="container">
+    <div class="innovations-header reveal">
+      <span class="section-label">Originations</span>
+      <h2 class="section-title">What He Has <em>Created</em></h2>
+      <div class="gold-rule center"></div>
+      <p class="innovations-sub">
+        Four original systems that are reshaping how humanity relates to food,
+        health, spirituality, and inner freedom.
+      </p>
+    </div>
+    <div class="innovations-grid">
+      <div
+        class="innovation-card reveal"
+        [class]="'delay-' + (i + 1)"
+        *ngFor="let item of innovations; let i = index"
+      >
+        <div class="innovation-icon">{{ item.icon }}</div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.desc }}</p>
+        <div class="innovation-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-awards">
+  <div class="container">
+    <div class="awards-header reveal">
+      <span class="section-label">Recognition</span>
+      <h2 class="section-title">Awards & <em>Achievements</em></h2>
+      <div class="gold-rule center"></div>
+    </div>
+    <div class="awards-grid">
+      <div
+        class="award-card reveal"
+        [class]="'delay-' + (i + 1)"
+        *ngFor="let a of awards; let i = index"
+      >
+        <div class="award-icon">{{ a.icon }}</div>
+        <div class="award-year">{{ a.year }}</div>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.org }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-philosophy">
+  <div class="container">
+    <div class="philosophy-header reveal">
+      <span class="section-label">Core Philosophy</span>
+      <h2 class="section-title">Words That <em>Guide the Way</em></h2>
+      <div class="gold-rule center"></div>
+    </div>
+    <div class="philosophy-grid">
+      <div
+        class="phil-quote reveal"
+        [class]="'delay-' + (i + 1)"
+        *ngFor="let q of philosophy; let i = index"
+      >
+        <div class="phil-mark">"</div>
+        <p>{{ q.slice(1, -1) }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-vision">
+  <div class="container">
+    <div class="vision-inner reveal">
+      <span class="section-label" style="color: var(--gold)">The Vision</span>
+      <h2 class="vision-title">
+        Food. Health.<br /><em>Spirituality.</em> Future.
+      </h2>
+      <div class="gold-rule center"></div>
+      <p class="vision-desc">
+        A world where every human being grows their own food, heals their own
+        body, stills their own mind, and masters their own self — and in doing
+        so, transforms the collective future of humanity.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="about-cta" id="counselling">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="section-label">Begin Your Journey</span>
+      <h2 class="section-title">Meet Swamy <em>VKN</em></h2>
+      <div class="gold-rule center"></div>
+      <p class="cta-desc">
+        Book a personal spiritual counselling session and take the first step
+        toward self-mastery.
+      </p>
+      <div class="cta-actions">
+        <app-btn variant="primary" href="/about"
+          >Book Spiritual Counselling</app-btn
+        >
+        <app-btn variant="outline-dark" href="/store"
+          >Explore STM Courses</app-btn
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>

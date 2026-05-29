@@ -1,0 +1,30 @@
+<section id="donation">
+  <div class="container">
+    <div class="donation-center reveal">
+      <span class="section-label">Support the Movement</span>
+      <h2 class="section-title">Pay-As-You-<em>Wish</em></h2>
+      <div class="gold-rule center"></div>
+      <p class="donation-desc">Whatever you are happy to give is accepted as guru dakshina and contributions to sustain this movement.</p>
+
+      <div class="donation-card">
+        <div class="qr-placeholder">
+          <span>QR Code</span>
+        </div>
+
+        <div class="gpay-num">{{ gpayNumber }}</div>
+        <div class="upi-label">GPay · PhonePe · UPI</div>
+
+        <button
+          class="copy-btn"
+          [class.copied]="copied"
+          (click)="copyNumber()">
+          {{ copied ? '✓ Copied!' : 'Copy Number' }}
+        </button>
+
+        <p class="donation-note">
+          "Give with love, receive with grace — every contribution nurtures the roots of this living movement."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,94 @@
+#donation { background: var(--white); }
+
+.donation-center {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+
+  .section-title em { color: var(--sage); }
+}
+
+.donation-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.donation-card {
+  background: var(--beige);
+  border: 1px solid rgba(176, 141, 87, 0.2);
+  border-radius: 8px;
+  padding: 3rem;
+  margin-top: 3rem;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--sage));
+  }
+}
+
+.qr-placeholder {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1.5rem;
+  background: var(--white);
+  border: 2px solid rgba(176, 141, 87, 0.3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.gpay-num {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--forest);
+  font-weight: 400;
+  margin: 1rem 0 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+.upi-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 1.2rem;
+}
+
+.copy-btn {
+  padding: 0.5rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+
+  &:hover, &.copied {
+    background: var(--gold);
+    color: var(--white);
+  }
+}
+
+.donation-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-top: 1.5rem;
+  font-style: italic;
+}

@@ -1,0 +1,37 @@
+<section id="counselling">
+  <div class="container">
+    <div class="counselling-layout">
+      <div class="reveal">
+        <span class="section-label">Personal Guidance</span>
+        <h2 class="section-title">Spiritual Counselling<br>with <em>Swamy VKN</em></h2>
+        <div class="gold-rule"></div>
+        <ul class="counselling-list">
+          <li *ngFor="let rule of rules; let i = index">
+            <span class="c-num">{{ i + 1 }}</span>
+            <span class="c-text">{{ rule }}</span>
+          </li>
+        </ul>
+      </div>
+      <div class="reveal delay-2">
+        <div class="booking-card">
+          <span class="availability-chip">● Available 10am – 10pm</span>
+          <h3>Book Your Session</h3>
+          <p>Half-hour slots · One per person · First come, first served</p>
+          <div class="prereq-section">
+            <div class="prereq-label">Prerequisites</div>
+            <div class="prereq-list">
+              <div class="prereq-item" *ngFor="let p of prerequisites">
+                <span class="diamond">◆</span> {{ p }}
+              </div>
+            </div>
+          </div>
+          <a href="#" class="btn-book">Send DM to Book</a>
+          <div class="location-block">
+            <div class="location-label">Location</div>
+            <div class="location-text">Nanniode Advaita Ashramam<br>Palakkad, Kerala, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

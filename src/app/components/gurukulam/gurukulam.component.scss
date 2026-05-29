@@ -1,0 +1,32 @@
+#gurukulam { background: var(--beige); }
+
+.guru-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+
+  p {
+    font-size: 1rem;
+    color: var(--charcoal-soft);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.age-badge {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--sage);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 2rem;
+}
+
+.btn-primary {
+  margin-top: 1rem;
+  display: inline-block;
+}

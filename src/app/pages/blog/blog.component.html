@@ -1,0 +1,270 @@
+<app-navbar></app-navbar>
+
+<section class="blog-hero">
+  <div class="blog-hero__bg"></div>
+  <div class="blog-hero__grid"></div>
+  <div class="blog-hero__content">
+    <span class="eyebrow">NARDC · Spiritual Journal · Conscious Inquiry</span>
+    <h1 class="blog-hero__title">
+      Wisdom for the<br /><em>Conscious Age.</em>
+    </h1>
+    <p class="blog-hero__sub">
+      Dispatches from the intersection of spiritual science, aquaponics, and the
+      self-transformation frontier.
+    </p>
+    <div class="blog-hero__search">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Search articles, topics, insights…"
+        [value]="searchQuery()"
+        (input)="onSearch($any($event.target).value)"
+      />
+      @if (searchQuery()) {
+        <button class="search-clear" (click)="onSearch('')">✕</button>
+      }
+    </div>
+  </div>
+</section>
+
+<div class="topics-strip">
+  <div class="container">
+    <div class="topics-inner">
+      <span class="topics-label">Trending</span>
+      <div class="topics-scroll">
+        @for (t of popularTopics; track t) {
+          <button class="topic-pill" (click)="setCategory(t)">{{ t }}</button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (featuredPost) {
+  <section class="blog-featured">
+    <div class="container">
+      <div class="feat-header reveal">
+        <span class="section-label">Editor's Pick</span>
+        <h2 class="section-title">Featured <em>Article</em></h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="feat-card reveal delay-2">
+        <div class="feat-card__visual">
+          <span class="feat-card__icon">{{ featuredPost.icon }}</span>
+          @if (featuredPost.tag) {
+            <span class="feat-badge">{{ featuredPost.tag }}</span>
+          }
+          <div class="feat-card__overlay"></div>
+        </div>
+        <div class="feat-card__body">
+          <div class="feat-meta">
+            <span class="feat-cat">{{ featuredPost.category }}</span>
+            <span class="feat-sep">·</span>
+            <span class="feat-read">{{ featuredPost.readTime }} min read</span>
+            <span class="feat-sep">·</span>
+            <span class="feat-date">{{ featuredPost.date }}</span>
+          </div>
+          <h2 class="feat-title">{{ featuredPost.title }}</h2>
+          <p class="feat-excerpt">{{ featuredPost.excerpt }}</p>
+          <app-btn variant="outline-dark" href="#">Read Full Article →</app-btn>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<div class="category-bar">
+  <div class="container">
+    <div class="cat-scroll">
+      @for (cat of categories; track cat) {
+        <button
+          class="cat-btn"
+          [class.active]="activeCategory() === cat"
+          (click)="setCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<section class="blog-articles">
+  <div class="container">
+    <div class="articles-meta reveal">
+      <p class="articles-count">
+        {{ filteredPosts.length }} article{{
+          filteredPosts.length !== 1 ? "s" : ""
+        }}
+        @if (activeCategory() !== "All") {
+          <span
+            >in <strong>{{ activeCategory() }}</strong></span
+          >
+        }
+      </p>
+    </div>
+
+    @if (paginatedPosts.length === 0) {
+      <div class="no-results reveal">
+        <span>📝</span>
+        <p>No articles found. Try a different search or category.</p>
+      </div>
+    } @else {
+      <div class="articles-grid">
+        @for (post of paginatedPosts; track post.id; let i = $index) {
+          <article
+            class="article-card reveal"
+            [class]="'delay-' + ((i % 3) + 1)"
+          >
+            <div
+              class="article-card__img"
+              [class]="'gradient-' + (post.id % 4)"
+            >
+              <span class="article-card__icon">{{ post.icon }}</span>
+              <span class="article-card__cat">{{ post.category }}</span>
+            </div>
+            <div class="article-card__body">
+              <div class="article-meta">
+                <span class="meta-read">⏱ {{ post.readTime }} min</span>
+                <span class="meta-sep">·</span>
+                <span class="meta-date">{{ post.date }}</span>
+              </div>
+              <h3 class="article-card__title">{{ post.title }}</h3>
+              <p class="article-card__excerpt">{{ post.excerpt }}</p>
+              <a href="#" class="read-link"
+                >Read Article <span class="read-arrow">→</span></a
+              >
+            </div>
+          </article>
+        }
+      </div>
+
+      @if (totalPages > 1) {
+        <nav class="pagination reveal">
+          <button
+            class="page-btn page-prev"
+            [disabled]="currentPage() === 1"
+            (click)="setPage(currentPage() - 1)"
+          >
+            ← Prev
+          </button>
+          @for (p of pages; track p) {
+            <button
+              class="page-num"
+              [class.active]="currentPage() === p"
+              (click)="setPage(p)"
+            >
+              {{ p }}
+            </button>
+          }
+          <button
+            class="page-btn page-next"
+            [disabled]="currentPage() === totalPages"
+            (click)="setPage(currentPage() + 1)"
+          >
+            Next →
+          </button>
+        </nav>
+      }
+    }
+  </div>
+</section>
+
+<section class="blog-author">
+  <div class="container">
+    <div class="author-card reveal">
+      <div class="author-visual">
+        <div class="author-avatar">🌿</div>
+        <div class="author-meta">
+          <span class="author-role">Chief Author & Originator</span>
+          <h3 class="author-name">Swamy VKN</h3>
+          <p class="author-bio">
+            Spiritual being, researcher, and originator of the Self
+            Transformation Movement. 36+ years of dedicated study into human
+            consciousness, aquaponics innovation, and the science of inner
+            freedom.
+          </p>
+          <div class="author-stats">
+            <div class="stat">
+              <strong>36+</strong><span>Years Research</span>
+            </div>
+            <div class="stat"><strong>12+</strong><span>Articles</span></div>
+            <div class="stat">
+              <strong>4</strong><span>Original Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog-media">
+  <div class="container">
+    <div class="media-header reveal">
+      <span class="section-label">Beyond Words</span>
+      <h2 class="section-title">Listen & <em>Watch</em></h2>
+      <div class="gold-rule center"></div>
+    </div>
+    <div class="media-grid">
+      <div class="media-card reveal delay-1">
+        <div class="media-card__thumb">🎙️</div>
+        <div class="media-card__body">
+          <span class="media-type">Podcast</span>
+          <h4>The STM Dialogues</h4>
+          <p>
+            Weekly conversations on self-transformation, aquaponics, and
+            conscious living. New episode every Monday.
+          </p>
+          <a href="#" class="media-link">Listen Now →</a>
+        </div>
+      </div>
+      <div class="media-card reveal delay-2">
+        <div class="media-card__thumb">📹</div>
+        <div class="media-card__body">
+          <span class="media-type">Video Series</span>
+          <h4>NARDC Field Notes</h4>
+          <p>
+            Behind-the-scenes at the 650 m² prototype farm — aquaponics systems,
+            spiritual practice, and conscious living in action.
+          </p>
+          <a href="#" class="media-link">Watch Series →</a>
+        </div>
+      </div>
+      <div class="media-card reveal delay-3">
+        <div class="media-card__thumb">🕉️</div>
+        <div class="media-card__body">
+          <span class="media-type">Guided Audio</span>
+          <h4>Spiritual Text Analyses</h4>
+          <p>
+            Scientific analysis of the Upanishads, Bhagavad Gita, and Advaita
+            texts — making ancient wisdom practically relevant.
+          </p>
+          <a href="#" class="media-link">Start Listening →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog-newsletter">
+  <div class="container">
+    <div class="newsletter-inner reveal">
+      <span class="section-label" style="color: var(--gold)"
+        >Stay Conscious</span
+      >
+      <h2 class="newsletter-title">New Wisdom,<br /><em>Every Week.</em></h2>
+      <p>
+        Articles, guided practices, and retreat invitations — directly to your
+        inbox. No noise, only signal.
+      </p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email address" />
+        <button>Subscribe Free</button>
+      </div>
+      <p class="newsletter-note">No spam. Unsubscribe anytime. Pure signal.</p>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>
